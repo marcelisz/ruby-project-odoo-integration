@@ -9,7 +9,7 @@ services:
       - odoo-db-data:/var/lib/postgresql/data
 
   odoo:
-    build: .
+    image: odoo:18.0
     depends_on:
       - db
     ports:
