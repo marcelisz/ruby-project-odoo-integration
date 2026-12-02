@@ -58,6 +58,7 @@ class InventoryImportWizard(models.TransientModel):
         )
 
         values = {
+            "remote_id": data["inventory"]["id"],
             "name": data["inventory"]["title"],
             "items_count": data.get("items_count", 0),
             "likes_count": data.get("likes_count", 0),
