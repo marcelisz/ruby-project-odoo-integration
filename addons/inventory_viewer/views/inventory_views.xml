@@ -22,7 +22,7 @@
                         name="%(action_inventory_import_wizard)d"
                         type="action"
                         string="Import by token"
-                        groups="inventory_viewer.group_inventory_manager"
+                        groups="inventory_viewer.group_inventory_viewer_manager"
                     />
                 </header>
                 <sheet>

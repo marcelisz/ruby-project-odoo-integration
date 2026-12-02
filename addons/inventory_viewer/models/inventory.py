@@ -9,7 +9,7 @@ class InventoryViewer(models.Model):
     name = fields.Char(required=True, readonly=True)
     remote_id = fields.Integer(required=True, index=True, readonly=True)
     api_token = fields.Char(
-        groups="inventory_viewer.group_inventory_manager",
+        groups="inventory_viewer.group_inventory_viewer_manager",
         copy=False,
     )
     items_count = fields.Integer(readonly=True)
