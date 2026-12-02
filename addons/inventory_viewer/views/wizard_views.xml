@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_inventory_viewer_import_wizard_form" model="ir.ui.view">
+        <field name="name">inventory.viewer.import.wizard.form</field>
+        <field name="model">inventory.viewer.import.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Import inventory">
+                <p class="text-muted">
+                    Paste the API token generated in the inventory Settings tab.
+                </p>
+                <group>
+                    <field name="api_token"
+                           password="True"
+                           required="1"
+                           placeholder="Paste API token"/>
+                </group>
+                <footer>
+                    <button name="action_import"
+                            type="object"
+                            string="Import"
+                            class="btn-primary"/>
+                    <button string="Cancel"
+                            class="btn-secondary"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_inventory_import_wizard" model="ir.actions.act_window">
+        <field name="name">Import inventory by token</field>
+        <field name="res_model">inventory.viewer.import.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="groups_id"
+               eval="[(4, ref('inventory_viewer.group_inventory_manager'))]"/>
+    </record>
+</odoo>
