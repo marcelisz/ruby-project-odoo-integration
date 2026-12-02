@@ -66,4 +66,11 @@
         parent="menu_inventory_viewer_root"
         action="action_inventory_viewer"
     />
+    <menuitem
+        id="menu_inventory_viewer_import"
+        parent="menu_inventory_viewer_root"
+        action="action_inventory_import_wizard"
+        sequence="20"
+        groups="inventory_viewer.group_inventory_viewer_manager"
+    />
 </odoo>
