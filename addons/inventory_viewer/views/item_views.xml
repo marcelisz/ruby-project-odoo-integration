@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_inventory_viewer_item_form" model="ir.ui.view">
+        <field name="name">inventory.viewer.item.form</field>
+        <field name="model">inventory.viewer.item</field>
+        <field name="arch" type="xml">
+            <form string="Inventory item">
+                <header>
+                    <button
+                        name="action_export"
+                        type="object"
+                        string="Export to project"
+                        class="btn-primary"
+                        groups="inventory_viewer.group_inventory_viewer_manager"
+                        invisible="state == 'exported'"
+                    />
+                    <button
+                        name="action_load_value_rows"
+                        type="object"
+                        string="Load field rows"
+                        groups="inventory_viewer.group_inventory_viewer_manager"
+                    />
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="inventory_id" readonly="1"/>
+                        <field name="custom_id"/>
+                        <field name="remote_item_id" readonly="1"/>
+                        <field
+                            name="error"
+                            readonly="1"
+                            invisible="not error"
+                        />
+                    </group>
+
+                    <separator string="Field values"/>
+
+                    <notebook>
+                        <page string="Values">
+                            <group>
+                                <field name="field_help" readonly="1"/>
+                                <field
+                                    name="values_json"
+                                    placeholder='{"7": "", "8": "", "9": ""}'
+                                />
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_inventory_viewer_item_list" model="ir.ui.view">
+        <field name="name">inventory.viewer.item.list</field>
+        <field name="model">inventory.viewer.item</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false">
+                <field name="custom_id"/>
+                <field name="state"/>
+                <field name="remote_item_id"/>
+            </list>
+        </field>
+    </record>
+</odoo>

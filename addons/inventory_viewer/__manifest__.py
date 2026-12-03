@@ -7,6 +7,7 @@
     	"security/ir.model.access.csv",
     	"views/wizard_views.xml",
     	"views/inventory_views.xml",
+        "views/item_views.xml",
     ],
     "application": True,
     "installable": True,

@@ -4,3 +4,7 @@ access_inventory_viewer_field_user,inventory.viewer.field.user,model_inventory_v
 access_inventory_viewer_manager,inventory.viewer.manager,model_inventory_viewer,group_inventory_viewer_manager,1,1,1,1
 access_inventory_viewer_field_manager,inventory.viewer.field.manager,model_inventory_viewer_field,group_inventory_viewer_manager,1,1,1,1
 access_inventory_import_wizard,inventory.import.wizard,model_inventory_viewer_import_wizard,group_inventory_viewer_manager,1,1,1,1
+access_inventory_item_user,inventory.viewer.item.user,model_inventory_viewer_item,group_inventory_viewer_user,1,0,0,0
+access_inventory_value_user,inventory.viewer.value.user,model_inventory_viewer_value,group_inventory_viewer_user,1,0,0,0
+access_inventory_item_manager,inventory.viewer.item.manager,model_inventory_viewer_item,group_inventory_viewer_manager,1,1,1,1
+access_inventory_value_manager,inventory.viewer.value.manager,model_inventory_viewer_value,group_inventory_viewer_manager,1,1,1,1

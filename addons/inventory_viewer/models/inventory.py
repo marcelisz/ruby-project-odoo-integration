@@ -23,6 +23,23 @@ class InventoryViewer(models.Model):
         readonly=True,
     )
 
+    item_ids = fields.One2many(
+        "inventory.viewer.item",
+        "inventory_id",
+        string="Items",
+    )
+
+    def action_new_item(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": "New item",
+            "res_model": "inventory.viewer.item",
+            "view_mode": "form",
+            "target": "current",
+            "context": {"default_inventory_id": self.id},
+        }
+
     _sql_constraints = [
         ("remote_id_uniq", "unique(remote_id)", "This inventory is already imported."),
     ]
